@@ -1,0 +1,117 @@
+/*
+ * SŽ Tabule – Fullpage
+ * Pure CSS on purpose: the board refreshes itself every 60 s via a DevExpress
+ * callback that re-renders #OGMainContent_BCPTable, so we never touch the DOM.
+ * !important is needed because the site's own CSS loads after ours and
+ * OGFitWindow() writes inline heights on resize.
+ */
+
+/* ---------- 1. Hide everything that isn't the board ---------- */
+#OGHeader,
+#OGSubrow,
+#OGFooter,
+[id$="_OGUserMessages"],
+#OGMainContent_BCPTable nav,
+.BCPAction,
+#OGCookieLaw,
+.modal.dxbs-modal,
+.modal-backdrop {
+  display: none !important;
+}
+
+/* ---------- 2. Let the board own the whole viewport ---------- */
+html,
+body.OGSkin {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100% !important;
+  background: #cfd3e3 !important;
+}
+
+body.OGSkin {
+  overflow: hidden !important;
+}
+
+#mainContent,
+#mainContent .ScroolContent {
+  height: 100vh !important;
+}
+
+#mainContent .ScroolContent {
+  overflow-y: auto !important;
+  scrollbar-width: none; /* still scrollable if there are more rows than fit */
+}
+
+#mainContent .ScroolContent::-webkit-scrollbar {
+  display: none;
+}
+
+#mainContent .ScroolContent > div:first-child {
+  min-height: 100vh !important;
+}
+
+/* Strip the wrappers' padding, margins and white background */
+#mainContent .PlaceHolder,
+#mainContent .PlaceHolder > .container-fluid,
+#mainContent .MarginFullWidth,
+#OGMainContent_BCPTable,
+#OGMainContent_BCPTable .form-group,
+#OGMainContent_BCPTable .dxbs-fl-ctrl,
+#OGMainContent_BCPTable .dxbs-gridview {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+#OGMainContent_BCPTable > .dxbs-fl > .row {
+  margin: 0 !important;
+}
+
+#OGMainContent_BCPTable > .dxbs-fl > .row > [class*="col-"] {
+  padding: 0 !important;
+}
+
+/* The empty second layout cell under the table */
+#OGMainContent_BCPTable_ctl02_1 {
+  display: none !important;
+}
+
+/* ---------- 3. The board itself: full width, full height ---------- */
+#OGMainContent_BCPTable .GVTableWithAdaptivity {
+  max-width: none !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  padding: clamp(8px, 1.2vw, 32px) !important;
+  margin: 0 !important;
+}
+
+#OGMainContent_BCPTable .GVTableWithAdaptivity > .row {
+  margin: 0 0 clamp(6px, 0.8vw, 20px) !important;
+}
+
+/* Scale text with the window: equals the original sizes at ~1170 px wide */
+#OGMainContent_BCPTable {
+  line-height: 1.4 !important;
+}
+
+#OGMainContent_BCPTable .CaptionRow {
+  font-size: clamp(24px, 2.05vw, 56px) !important;
+  line-height: 1.2 !important;
+}
+
+#OGMainContent_BCPTable .GVTableContent,
+#OGMainContent_BCPTable .GVTableHeader {
+  font-size: clamp(13px, 1.1vw, 30px) !important;
+}
+
+#OGMainContent_BCPTable .DirectionCell {
+  font-size: clamp(11px, 0.94vw, 24px) !important;
+}
+
+#OGMainContent_BCPTable .GVTableContent > thead > tr > th,
+#OGMainContent_BCPTable .GVTableContent > tbody > tr > td {
+  padding: clamp(5px, 0.45vw, 12px) clamp(5px, 0.6vw, 16px) !important;
+  vertical-align: middle !important;
+}
