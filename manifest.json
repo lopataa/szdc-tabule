@@ -1,8 +1,11 @@
 {
   "manifest_version": 3,
   "name": "SŽ Tabule – Fullpage",
-  "version": "1.0.0",
-  "description": "Hides the Správa železnic site chrome and shows only the departure/arrival board, filling the whole window.",
+  "version": "1.1.0",
+  "description": "Hides the Správa železnic site chrome, shows only the departure/arrival board and opens it fullscreen.",
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -10,6 +13,7 @@
         "https://provoz.spravazeleznic.cz/tabule/pages/stationtable.aspx*"
       ],
       "css": ["tabule.css"],
+      "js": ["fullscreen.js"],
       "run_at": "document_start"
     }
   ]
